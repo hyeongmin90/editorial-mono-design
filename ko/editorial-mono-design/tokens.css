@@ -1,0 +1,123 @@
+/* 편집형 모노크롬 시작 토큰 (지침: SKILL.md). Tailwind v4 기준.
+   새 프로젝트 전역 CSS 맨 위에서 `@import "tailwindcss";` 다음에 이 내용을 붙인다.
+   - 다크는 <html class="dark">로 켠다. 기본 테마를 하나 정해 project.md에 적는다.
+   - 프로젝트마다 바꾸는 값은 바로 아래 "커스텀" 블록에 모았다. 나머지 회색 계열은 그대로 두는 것이 기본이다.
+   - --font-body·--font-code에는 본문·mono 글꼴을 넣는다. next/font면 variable 옵션을 이 이름으로 준다. */
+
+/* ── 커스텀: 프로젝트마다 바꾸는 값 ─────────────────────────────
+   brand는 메뉴 활성 표시 같은 좁은 자리에만 쓴다(SKILL.md 1장). 바꾼 뒤 두 테마에서 대비를 잰다.
+   next/font 없이 글꼴을 쓰면 :root에 --font-body·--font-code를 추가한다.
+   예) --font-body: "Inter"; --font-code: "JetBrains Mono"; */
+:root {
+  --brand: #5149d8;
+  --brand-foreground: #ffffff;
+  --brand-soft: #e9e7fb;
+}
+
+.dark {
+  --brand: #8178ff;
+  --brand-foreground: #ffffff;
+  --brand-soft: #2b2938;
+}
+
+/* ── 기본: 차가운 중립 회색 한 계열 ─────────────────────────── */
+:root {
+  --page: #eeeeef;
+  --background: #f7f7f8;
+  --foreground: #27272a;
+  --muted: #e4e4e6;
+  --muted-foreground: #636368;
+  --border: #a3a3aa;
+  --primary: #2f2f33;
+  --primary-foreground: #f7f7f8;
+  --accent: #2f2f33;
+  --accent-foreground: #f7f7f8;
+  --destructive: #c94f53;
+  --ring: #505056;
+  --success: #2f8a5b;
+  --warning: #b7791f;
+  --chrome: #151516;
+}
+
+.dark {
+  --page: #181819;
+  --background: #202022;
+  --foreground: #e7e7e9;
+  --muted: #29292c;
+  --muted-foreground: #a6a6ab;
+  --border: #3a3a3e;
+  --primary: #e7e7e9;
+  --primary-foreground: #1b1b1d;
+  --accent: #e7e7e9;
+  --accent-foreground: #1b1b1d;
+  --destructive: #e56b73;
+  --ring: #cfcfd3;
+  --success: #5cc48c;
+  --warning: #e0a84a;
+  --chrome: #151516;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-background: var(--background);
+  --color-card: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-chrome: var(--chrome);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  /* 글꼴 변수가 없을 때도 시스템 글꼴로 넘어가도록 fallback을 둔다. */
+  --font-sans: var(--font-body, system-ui), system-ui, sans-serif;
+  /* mono 글꼴에 없는 문자(한글 등)는 일반 monospace가 아니라 본문 글꼴로 넘어간다. */
+  --font-mono: var(--font-code, ui-monospace), var(--font-body, system-ui), system-ui, sans-serif;
+}
+
+/* text-xs 아래 글자 단계. 최소 10px. 행간은 주변 값을 물려받는다. */
+@theme {
+  --text-2xs: 0.625rem;
+  --text-caption: 0.6875rem;
+  --text-ui: 0.8125rem;
+}
+
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 28%, transparent) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--foreground) 24%, transparent);
+  border: 3px solid var(--background);
+  border-radius: 999px;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--page);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

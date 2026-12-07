@@ -1,0 +1,63 @@
+# Editorial Mono Design
+
+[English](README.md) · **한국어**
+
+편집형 모노크롬 웹 디자인 지침이다. Claude Code 스킬로 묶었지만 내용은 Markdown과 CSS뿐이라 다른 코딩 에이전트나 사람도 그대로 따를 수 있다.
+
+화면은 신문·연구 색인 지면처럼 읽힌다. 계층은 상자·그림자·색이 아니라 선·여백·명도·굵기로 만든다. 모서리는 직각이고, 강조는 반전이며, 브랜드 색 하나는 좁은 표시에만 쓴다.
+
+- **맞는 곳**: 뉴스·리서치·데이터 색인, 문서·지식 도구, 관리 콘솔
+- **맞지 않는 곳**: 감성 연출 중심의 마케팅 랜딩, 게임 화면
+
+## 구성
+
+같은 스킬의 독립된 두 벌이다. 한 언어만 설치한다.
+
+| 경로 | 언어 |
+|---|---|
+| [`en/editorial-mono-design/`](en/editorial-mono-design/) | English |
+| [`ko/editorial-mono-design/`](ko/editorial-mono-design/) | 한국어 |
+
+각 폴더는 세 파일이다.
+
+| 파일 | 내용 | 고치나? |
+|---|---|---|
+| `SKILL.md` | 어느 웹에나 쓰는 규칙: 컨셉, 색·글자·간격, 페이지 구조, 목록·컨트롤, 문구, 금지 사항, 스크린샷 확인 | 아니오 |
+| `tokens.css` | Tailwind v4 라이트·다크 시작 토큰. 브랜드 색은 맨 위 **커스텀 블록**에 있다 | 커스텀 블록만 |
+| `project.md` | **커스텀 영역**: 프로젝트가 채우는 템플릿 — 토큰·부품 위치, 기본 테마, 브랜드 색 쓰는 곳, 예외 화면, 규칙 조정, 확인 환경 | 예 |
+
+`project.md`와 `SKILL.md`가 다르면 `project.md`가 이긴다. 그래서 프로젝트 결정 때문에 공통 규칙을 고칠 일이 없고, `SKILL.md`의 새 버전을 충돌 없이 받아올 수 있다.
+
+## 설치
+
+### Claude Code
+
+언어 폴더 하나를 스킬 디렉터리에 복사한다. 두 벌 모두 스킬 이름이 같으니 하나만 설치한다.
+
+```bash
+git clone --depth 1 https://github.com/hyeongmin90/editorial-mono-design.git emd-tmp
+mkdir -p .claude/skills
+cp -r emd-tmp/ko/editorial-mono-design .claude/skills/   # 또는 en/editorial-mono-design
+rm -rf emd-tmp
+```
+
+모든 프로젝트에서 쓰려면 `.claude/skills/` 대신 `~/.claude/skills/`에 둔다. Claude는 프론트엔드 UI·스타일·레이아웃 작업에서 이 스킬을 불러오고, `/editorial-mono-design`으로 직접 부를 수도 있다.
+
+### 다른 에이전트·사람
+
+폴더를 리포 아무 곳에 두고 `AGENTS.md`(또는 기여 안내)에서 가리킨다. 예:
+
+> UI 작업은 `docs/design/SKILL.md`를 따르고, 프로젝트별 내용은 `docs/design/project.md`를 본다.
+
+## 커스터마이즈
+
+1. **`project.md`를 채운다.** `<...>`를 바꾸고 해당 없는 줄은 지운다. 규칙과 다르게 할 것은 `SKILL.md`를 고치지 말고 "규칙 조정" 절에 적는다.
+2. **브랜드 색을 정한다.** `tokens.css` 맨 위 커스텀 블록에서 라이트·다크 값을 바꾼다.
+3. **토큰을 가져온다.** 전역 CSS의 `@import "tailwindcss";` 다음에 `tokens.css`를 붙이고 `--font-body`·`--font-code`를 글꼴에 연결한다.
+4. **`tailwind-merge`를 쓰면** `2xs`·`caption`·`ui`를 글자 크기로 등록한다(`SKILL.md` 9장). 안 하면 색 클래스와 병합될 때 `text-2xs`가 지워진다.
+
+나중에 갱신할 때는 `SKILL.md`와 `tokens.css`의 기본 부분만 새 버전으로 바꾼다. `project.md`와 브랜드 블록은 그대로 둔다.
+
+## 라이선스
+
+[MIT](LICENSE)

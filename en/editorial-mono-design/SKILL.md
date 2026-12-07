@@ -1,0 +1,171 @@
+---
+name: editorial-mono-design
+description: Editorial monochrome web design guidelines. Follow them when building or changing screens that, like a newspaper page, build hierarchy from rules (lines), whitespace, lightness, and weight. Covers principles, color/type/spacing tokens, page header, section, list, and form patterns, things to avoid, and screenshot checks; tokens.css lets any website start with the same concept right away. Load this first for any frontend UI, style, or layout work, and also read the project application doc project.md in the same folder.
+---
+
+# Editorial Monochrome Design Guidelines
+
+This folder has three files.
+
+| File | Contents |
+|---|---|
+| `SKILL.md` (this file) | Rules for any website. Holds no service names or paths |
+| `tokens.css` | Starting values for color, fonts, and type scale (Tailwind v4). New projects start from this file. The brand color sits in the custom block at the top |
+| `project.md` | **Custom area.** The files and components that implement the rules in this project, project-only exceptions and rule overrides, verification environment |
+
+To use it in a project, copy the folder and fill in the blanks in `project.md` (section 9). When the rules and `project.md` disagree, `project.md` wins — but `project.md` holds only exceptions and does not restate the rules. While `project.md` is still an empty template, follow this file and the `tokens.css` defaults.
+
+## 0. Concept
+
+A newspaper or research-index page. Content is the hero; there is no decoration. A new screen placed next to existing ones must look like the same site.
+
+1. **Divide with rules.** Instead of boxes, shadows, or background panels, use thick rules (section start) and thin rules (item separators).
+2. **Lightness and weight instead of color.** Build hierarchy from type size and weight plus three lightness levels (foreground, softened foreground, faint meta).
+3. **Square corners.** Radius is 0. The only round things are status dots and scrollbars.
+4. **Emphasis by inversion.** Primary buttons and selected chips swap foreground and background. The only chromatic color is one brand color, used in narrow places such as active indicators.
+5. **High density, fixed heights.** Line clamps and fixed heights keep lists even, and the layout doesn't shift when empty or loading.
+
+Good fit: news, research, and data indexes; document and knowledge tools; admin consoles. Not a fit for marketing landing pages or game screens driven by mood and brand staging.
+
+## 1. Color
+
+Components use only the role tokens below. Don't use hex values or framework palette colors (`emerald-600`, etc.) directly. Values live in `tokens.css`.
+
+| Token | Role |
+|---|---|
+| `page` | body background. One step deeper than panels |
+| `background` (= `card`) | Background of panels, inputs, and floating layers |
+| `muted` | Background of highlighted rows, code, table headers |
+| `foreground` | Body text and titles, thick rules, the face of inverted buttons |
+| `muted-foreground` | Meta and descriptions |
+| `border` | Thin separators, input borders |
+| `ring` | Keyboard focus ring |
+| `destructive` | Errors, danger, delete |
+| `success`·`warning` | Status dots and status badges |
+| `brand` | Only narrow indicators such as active menu markers (underline, left bar). Never for fills or titles |
+| `chrome` | Top header and sidebar band. Dark regardless of theme. Text on it is white at around 60% |
+
+- **Opacity steps — only these**: foreground `/85` (one step softer) and `/70` (two steps), meta `/60` (disabled, separator dots), `muted` fills `/30` and `/50`. Don't invent in-between values such as `/65` or `/75`.
+- **Palette character**: one family of cool neutral grays. Light and dark carry the same roles under the same names. Pick one default theme and record it in `project.md`.
+- **Contrast**: body text at least 7:1 against its background, meta text at least 4.5:1. Measure on all three backgrounds — `page`, `background`, `muted` — in both themes.
+- **Changing the brand**: a project changes only the `brand` values in the custom block at the top of `tokens.css`. Don't make room for more brand colors.
+- **Charts**: draw with `foreground`, `border`, and `muted-foreground`. Only when series must be told apart, pick one low-saturation categorical palette.
+
+## 2. Type
+
+Two fonts: one sans-serif for body text, one mono for numbers, dates, and English labels (e.g., Geist and Geist Mono). Don't use `font-mono` on characters the mono font lacks (Korean, CJK, etc.), and make the body font the next entry in the mono font stack (`tokens.css`).
+
+Size scale. No arbitrary sizes outside it (`text-[13.5px]`, etc.); **the minimum is 10px**.
+
+| Name | Size | Use |
+|---|---|---|
+| `text-2xs` | 10px | Eyebrows, mono labels, ordinals and counters |
+| `text-caption` | 11px | Meta such as source, date, tags |
+| `text-xs` | 12px | Secondary descriptions, small buttons |
+| `text-ui` | 13px | Buttons, tabs, table body, admin UI |
+| `text-sm` | 14px | Summaries, description paragraphs |
+| `text-base` | 16px | Section titles (h2) |
+| `text-lg`–`text-xl` | 18–20px | List item titles |
+| Detail title | 30 → 42px (sm) | Article and document detail |
+| Page title | 36 → 48px (sm) | List, landing, and admin screens |
+
+| Element | Weight | Tracking / leading |
+|---|---|---|
+| Page title | 900 | -0.055em |
+| Detail title | 700 | -0.035em, leading 1.13, break long words |
+| Section title | 700 | -0.025em |
+| Item title | 600–700 | `tracking-tight` |
+| Eyebrow | mono 600, English uppercase | +0.14em |
+| Dense uppercase labels such as table headers | mono 600 | +0.08em |
+| Body and descriptions | 400 | Description paragraphs: leading 1.5rem |
+
+- Use `tabular-nums` wherever numbers stack vertically or update (tables, counters, meta).
+- Fix heights with `line-clamp-2` on titles and `line-clamp-1`–`2` on summaries.
+
+## 3. Spacing and width
+
+Based on 4px (Tailwind 1 = 4px). Common rhythm:
+
+| Where | Value |
+|---|---|
+| Within an item: meta → title → summary | 4–8px (`mt-1`–`mt-2`) |
+| Above and below list items | 12–16px (`py-3`–`py-4`) + separator |
+| Below a section header | 16px (`mb-4`) |
+| Between sections | 40px (`mb-10`) |
+| Below the page header | 32px (`mb-8`) |
+| Empty and loading blocks | 40px top and bottom (`py-10`) |
+
+- Width: list screens 1152px (`max-w-6xl`, side padding 16→24px), reading screens 768–896px (`max-w-3xl`–`4xl`), admin consoles around 1180px.
+- Two-column screens are a main column plus a side column (secondary) and stack into one column on mobile. Don't let the side column grow taller than the main one (section 5).
+- **Reserve body height**: so the footer doesn't rise into the first screen while content is empty or loading, set `min-height: viewport height - header height + slack` once on the layout's body area (`main`), e.g. `min-h-[calc(100svh-<header>+8rem)]`. Don't add it per screen; leave out only full-screen tools without a footer (chat, etc.).
+
+## 4. Page structure
+
+- **Page header**: every list, landing, and admin screen uses one component. Between a thick top rule (4px `foreground`) and a thin bottom rule sit eyebrow → title → description (max 42rem, 14px `muted-foreground`), with actions (tabs, buttons, a short English note) attached at the bottom right. On mobile the actions drop below. Screens whose structure keeps them from using the component (login, terms, 404) still reuse the same eyebrow and title classes. Don't create a new h1 style per screen.
+- **Eyebrow**: English uppercase only, divided by middle dots (`RESEARCH INDEX · DAILY UPDATE`). Dynamic values such as periods or times go in the description or meta line, not the eyebrow.
+- **Detail screens**: put a meta line (source · date) in the eyebrow position and use the single detail-title class.
+- **Sections**: open with a thick top rule and a one-line header (title h2, meta in mono with `tabular-nums`, actions on the right). Subsections open with a thin rule.
+- **Allowed exceptions**: a home page whose hero acts as the title, and full-screen tool screens (chat, etc.), get only a thin header line. List the exception screens in `project.md`.
+
+Reference implementation (Tailwind classes):
+
+```text
+Page header     mb-8 flex flex-col gap-4 border-t-4 border-b border-foreground border-b-border pt-4 pb-6
+                sm:flex-row sm:items-end sm:justify-between
+Eyebrow         font-mono text-2xs font-semibold uppercase tracking-[0.14em] text-muted-foreground
+Page title      text-4xl font-black tracking-[-0.055em] sm:text-5xl
+Detail title    text-3xl font-bold leading-[1.13] tracking-[-0.035em] break-words sm:text-[2.65rem]
+Description     mt-3 max-w-2xl text-sm leading-6 text-muted-foreground
+Section         mb-10 pt-3 border-t-4 border-foreground (subsection: border-t border-border)
+Section header  mb-4 flex flex-wrap items-center gap-x-3 gap-y-2
+Section title   text-base font-bold tracking-[-0.025em]
+```
+
+## 5. Lists, controls, states
+
+- **No card boxes.** Separate items with a bottom rule (`border-b border-border`). Only highlighted items get thick rules above and below plus `bg-muted/30`.
+- **Item order**: meta line (source · date, `text-caption`) → title → summary → tags (`#tag`, mono). Numbered lists put mono ordinals `01`, `02` on the left.
+- **Hover**: links and items respond only with a title underline (`group-hover:underline underline-offset-4`). No background change, scaling, or shadows. Controls such as buttons respond as described in their variants below.
+- **Buttons**: square, 13px 600. Height 32px (default), 28px (small), and a square icon button. Five variants — default (inverted face, 90% on hover), outline (thin rule, inverts on hover), ghost (`muted` fill on hover), destructive, link (underline on hover). Disabled is 40% opacity; focus is a 2px `ring` on `focus-visible`.
+- **Tabs**: underline tabs. Selected is a 2px `foreground` bottom rule plus `font-semibold`; counts in mono.
+- **Selectable chips and filters**: selected is inverted (`bg-foreground text-background`), otherwise a thin rule.
+- **Inputs**: square, `border-border`; focus is `border-foreground` or `ring`.
+- **Tables**: header on a `muted` background or in mono uppercase (+0.08em), rows divided by thin rules, numeric columns right-aligned with `tabular-nums`.
+- **Status**: a 6px dot (`size-1.5 rounded-full`) plus a short label, colored `success`, `warning`, `destructive`, or `muted-foreground`.
+- **Empty and loading**: same place and same height as when filled. A dashed block with a short centered message, or `animate-pulse` blocks.
+- **Cap side-column list height**: if a side-column list can grow through "show more" or infinite scroll, give it a max height and scroll inside it (`max-h-[32rem] overflow-y-auto overscroll-contain`). Keep the scrollbar thin and put the "show more" button below the scroll area, outside it. The primary list in the main column uses the page scroll as is.
+- **Floating layers** (popovers, menus, sheets, dialogs): `background` plus a thin rule. Shadows are allowed only here.
+- **Icons**: one line-icon set (lucide), 16px by default, 14px small. Icon-only buttons get an `aria-label` and a tooltip.
+
+## 6. Copy
+
+- Write screen and section titles and body text in the user's language; use English uppercase only for eyebrows and mono labels. Don't mix two languages within one line.
+- Buttons are short verbs (Save, Delete, Show more); an empty state is one sentence.
+- For copy-only changes, don't add tests asserting the copy exists; check with screenshots instead.
+
+## 7. Don't
+
+- Rounded corners (`rounded-sm` or larger). The only round things are status dots and scrollbars (`rounded-full`).
+- Card shadows. Shadows only on floating layers.
+- Hex or palette colors used directly; new CSS variables defined ad hoc inside components.
+- Type sizes or opacities outside the defined steps; text smaller than 10px.
+- Gradients, large emoji or illustrations, brand-color fills.
+- `font-mono` on characters the mono font lacks; eyebrows that mix two languages.
+
+## 8. Check
+
+1. Open the real screen in a browser (Playwright, etc.) and take **full-page** screenshots at desktop 1440×900 and mobile 390×844. Always the default theme; the other theme too if you changed colors or tokens.
+2. Look for: very short and very long text, horizontal overflow on mobile, excessive whitespace, cramped layouts, height when empty and while loading, and whether titles, eyebrows, and rule weights match the neighboring screens.
+3. Storage location, file names, and local URLs follow `project.md`.
+
+## 9. Applying to a new project
+
+1. Bring `tokens.css` into your global CSS (Tailwind v4). For v3 or plain CSS, take only the variable blocks and map the utility names.
+2. Wire up the fonts: point `--font-body` and `--font-code` in `tokens.css` at your body and mono fonts.
+3. If you use a class-merge tool (`tailwind-merge`), register the new type steps in the font-size group. Otherwise `text-2xs` collides with color classes such as `text-foreground` and gets dropped.
+   ```ts
+   extendTailwindMerge({ extend: { classGroups: { "font-size": [{ text: ["2xs", "caption", "ui"] }] } } })
+   ```
+4. Build the shared parts first: page header (plus eyebrow, page title, detail title, and body-height classes), section, underline tabs, square buttons (if you use shadcn, change them to `rounded-none`), status dot, empty state.
+5. Pick one `brand` color in the custom block of `tokens.css` and decide where it is used.
+6. Fill in `project.md`: token and component file locations, default theme, exception screens, rule overrides, verification environment (URLs, screenshot storage).
