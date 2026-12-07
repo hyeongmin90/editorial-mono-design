@@ -4,6 +4,10 @@
    - Values a project changes are gathered in the "Custom" block right below. Leaving the gray family as is is the default.
    - Put your body and mono fonts in --font-body and --font-code. With next/font, pass these names as the variable option. */
 
+/* Make dark: utilities follow the same switch as the tokens (the .dark class). Tailwind v4 defaults to the OS setting
+   (prefers-color-scheme); without this line, tokens can be dark while utilities such as dark:prose-invert stay light. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ── Custom: values each project changes ───────────────────────
    Use brand only in narrow places such as active menu indicators (SKILL.md section 1). Check contrast in both themes after changing it.
    Without next/font, add --font-body and --font-code to :root.

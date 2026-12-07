@@ -4,6 +4,10 @@
    - 프로젝트마다 바꾸는 값은 바로 아래 "커스텀" 블록에 모았다. 나머지 회색 계열은 그대로 두는 것이 기본이다.
    - --font-body·--font-code에는 본문·mono 글꼴을 넣는다. next/font면 variable 옵션을 이 이름으로 준다. */
 
+/* dark: 유틸리티도 토큰과 같은 기준(.dark 클래스)으로 켠다. Tailwind v4 기본값은 OS 설정(prefers-color-scheme)이라
+   이 줄이 없으면 토큰은 다크인데 dark:prose-invert 같은 유틸리티는 라이트로 남는 화면이 생긴다. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ── 커스텀: 프로젝트마다 바꾸는 값 ─────────────────────────────
    brand는 메뉴 활성 표시 같은 좁은 자리에만 쓴다(SKILL.md 1장). 바꾼 뒤 두 테마에서 대비를 잰다.
    next/font 없이 글꼴을 쓰면 :root에 --font-body·--font-code를 추가한다.

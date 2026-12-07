@@ -32,16 +32,17 @@ Where `project.md` and `SKILL.md` disagree, `project.md` wins. That way, project
 
 ### Claude Code
 
-Copy one language folder into your skills directory. Both copies use the same skill name, so install only one.
+Extract one language folder into your skills directory. Both copies use the same skill name, so install only one.
 
 ```bash
-git clone --depth 1 https://github.com/hyeongmin90/editorial-mono-design.git emd-tmp
-mkdir -p .claude/skills
-cp -r emd-tmp/en/editorial-mono-design .claude/skills/   # or ko/editorial-mono-design
-rm -rf emd-tmp
+skills=.claude/skills   # or ~/.claude/skills for every project
+lang=en                 # or ko
+mkdir -p "$skills" && mkdir "$skills/editorial-mono-design" &&
+curl -fsSL https://github.com/hyeongmin90/editorial-mono-design/archive/refs/heads/main.tar.gz |
+  tar -xz -C "$skills/editorial-mono-design" --strip-components=3 "editorial-mono-design-main/$lang/editorial-mono-design"
 ```
 
-Use `~/.claude/skills/` instead of `.claude/skills/` to make it available in every project. Claude loads the skill for frontend UI, style, and layout work; you can also invoke it with `/editorial-mono-design`.
+If `editorial-mono-design` already exists there, `mkdir` stops and nothing is overwritten — your filled-in `project.md` stays safe. To update, see the end of [Customize](#customize). Claude loads the skill for frontend UI, style, and layout work; you can also invoke it with `/editorial-mono-design`.
 
 ### Other agents or humans
 
