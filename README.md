@@ -15,12 +15,12 @@ Screens read like a newspaper or research index. Hierarchy comes from rules (lin
   <tr>
     <td width="40%"><a href="example/screenshots/desktop-light.png"><img src="example/screenshots/desktop-light.png" alt="Example catalog page, desktop, light theme"></a></td>
     <td width="40%"><a href="example/screenshots/desktop-dark.png"><img src="example/screenshots/desktop-dark.png" alt="Example catalog page, desktop, dark theme"></a></td>
-    <td width="20%"><a href="example/screenshots/mobile-light.png"><img src="example/screenshots/mobile-light.png" alt="Example catalog page, mobile, light theme"></a></td>
+    <td width="20%"><a href="example/screenshots/mobile-light.png"><img src="example/screenshots/mobile-light-top.png" alt="Example catalog page, mobile, light theme, first screen"></a></td>
   </tr>
   <tr>
     <td align="center">Desktop · light</td>
     <td align="center">Desktop · dark</td>
-    <td align="center">Mobile · light</td>
+    <td align="center">Mobile · light (first screen; click for full page)</td>
   </tr>
 </table>
 

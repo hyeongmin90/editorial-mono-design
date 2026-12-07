@@ -15,12 +15,12 @@
   <tr>
     <td width="40%"><a href="example/screenshots/desktop-light.png"><img src="example/screenshots/desktop-light.png" alt="예시 카탈로그 화면, 데스크톱, 라이트 테마"></a></td>
     <td width="40%"><a href="example/screenshots/desktop-dark.png"><img src="example/screenshots/desktop-dark.png" alt="예시 카탈로그 화면, 데스크톱, 다크 테마"></a></td>
-    <td width="20%"><a href="example/screenshots/mobile-light.png"><img src="example/screenshots/mobile-light.png" alt="예시 카탈로그 화면, 모바일, 라이트 테마"></a></td>
+    <td width="20%"><a href="example/screenshots/mobile-light.png"><img src="example/screenshots/mobile-light-top.png" alt="예시 카탈로그 화면, 모바일, 라이트 테마, 첫 화면"></a></td>
   </tr>
   <tr>
     <td align="center">데스크톱 · 라이트</td>
     <td align="center">데스크톱 · 다크</td>
-    <td align="center">모바일 · 라이트</td>
+    <td align="center">모바일 · 라이트(첫 화면, 누르면 전체)</td>
   </tr>
 </table>
 
