@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어**
 
-편집형 모노크롬 웹 디자인 지침이다. Claude Code 스킬로 묶었지만 내용은 Markdown과 CSS뿐이라 다른 코딩 에이전트나 사람도 그대로 따를 수 있다.
+편집형 모노크롬 웹 디자인 지침이다. Claude Code 스킬로 묶었지만 내용은 Markdown과 CSS뿐이라 다른 코딩 에이전트나 사람도 그대로 따를 수 있다. 스킬 본문은 영어 한 벌만 둔다. 한국어 화면을 만들 때도 Claude는 영어 지침을 그대로 따르고, 이 문서는 사람을 위한 한국어 안내다.
 
 화면은 신문·연구 색인 지면처럼 읽힌다. 계층은 상자·그림자·색이 아니라 선·여백·명도·굵기로 만든다. 모서리는 직각이고, 강조는 반전이며, 브랜드 색 하나는 좁은 표시에만 쓴다.
 
@@ -30,14 +30,7 @@
 
 ## 구성
 
-같은 스킬의 독립된 두 벌이다. 한 언어만 설치한다.
-
-| 경로 | 언어 |
-|---|---|
-| [`en/editorial-mono-design/`](en/editorial-mono-design/) | English |
-| [`ko/editorial-mono-design/`](ko/editorial-mono-design/) | 한국어 |
-
-각 폴더는 세 파일이다.
+스킬은 [`skills/editorial-mono-design/`](skills/editorial-mono-design/)에 있고, `.claude-plugin/` 덕분에 레포 자체를 Claude Code 플러그인으로 설치할 수 있다. 스킬 폴더는 세 파일이다.
 
 | 파일 | 내용 | 고치나? |
 |---|---|---|
@@ -49,47 +42,43 @@
 
 ## 설치
 
-두 언어 모두 같은 스킬을 설치한다. 하나만 고른다.
-
 ### Claude Code 플러그인(권장)
 
 ```bash
 claude plugin marketplace add hyeongmin90/editorial-mono-design
-claude plugin install editorial-mono-design-ko@editorial-mono-design    # 한국어
-# claude plugin install editorial-mono-design@editorial-mono-design     # English
+claude plugin install editorial-mono-design@editorial-mono-design
 ```
 
-Claude Code 세션 안에서는 `/plugin marketplace add hyeongmin90/editorial-mono-design`, `/plugin install editorial-mono-design-ko@editorial-mono-design`으로 같은 일을 한다. 설치 명령에 `--scope project`를 붙이면 리포의 `.claude/settings.json`에 기록돼 프로젝트 참여자 모두가 같은 스킬을 쓴다.
+Claude Code 세션 안에서는 `/plugin marketplace add hyeongmin90/editorial-mono-design`, `/plugin install editorial-mono-design@editorial-mono-design`으로 같은 일을 한다. 설치 명령에 `--scope project`를 붙이면 리포의 `.claude/settings.json`에 기록돼 프로젝트 참여자 모두가 같은 스킬을 쓴다.
 
 플러그인 파일은 업데이트 때마다 바뀌므로, 프로젝트 적용 문서는 리포의 `.claude/editorial-mono-design.md`에 둔다. 템플릿에서 한 번 만든다(이미 있으면 건드리지 않는다).
 
 ```bash
 test -e .claude/editorial-mono-design.md ||
   curl -fsSL --create-dirs -o .claude/editorial-mono-design.md \
-    https://raw.githubusercontent.com/hyeongmin90/editorial-mono-design/main/ko/editorial-mono-design/project.md   # 영문은 en/...
+    https://raw.githubusercontent.com/hyeongmin90/editorial-mono-design/main/skills/editorial-mono-design/project.md
 ```
 
 나중에 갱신할 때:
 
 ```bash
 claude plugin marketplace update editorial-mono-design
-claude plugin update editorial-mono-design-ko@editorial-mono-design
+claude plugin update editorial-mono-design@editorial-mono-design
 ```
 
 ### 폴더 복사
 
-플러그인을 쓰지 않으면 언어 폴더 하나를 스킬 디렉터리에 풀어 넣는다. 이때는 폴더 안의 `project.md`가 적용 문서다.
+플러그인을 쓰지 않으면 스킬 폴더를 스킬 디렉터리에 풀어 넣는다. 이때는 폴더 안의 `project.md`가 적용 문서다.
 
 ```bash
 skills=.claude/skills   # 모든 프로젝트에서 쓰려면 ~/.claude/skills
-lang=ko                 # 또는 en
 dest="$skills/editorial-mono-design"
 if [ -e "$dest" ]; then
   echo "$dest 이(가) 이미 있어 아무것도 바꾸지 않았다" >&2; false
 else
   tmp=$(mktemp -d) &&
   curl -fsSL https://github.com/hyeongmin90/editorial-mono-design/archive/refs/heads/main.tar.gz |
-    tar -xz -C "$tmp" --strip-components=2 "editorial-mono-design-main/$lang/editorial-mono-design" &&
+    tar -xz -C "$tmp" --strip-components=2 editorial-mono-design-main/skills/editorial-mono-design &&
   mkdir -p "$skills" && mv "$tmp/editorial-mono-design" "$dest"
   rc=$?
   rm -rf "$tmp"

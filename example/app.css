@@ -4,7 +4,7 @@
 @source "./index.html";
 
 /* The shared starter tokens, untouched. */
-@import "../en/editorial-mono-design/tokens.css";
+@import "../skills/editorial-mono-design/tokens.css";
 
 /* ── Custom: this example's values ─────────────────────────────
    Same names as the custom block in tokens.css. Declared after the import, so they win.

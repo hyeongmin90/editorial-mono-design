@@ -2,7 +2,7 @@
 
 **English** · [한국어](README.ko.md)
 
-Editorial monochrome web design guidelines, packaged as a Claude Code skill — plain Markdown and CSS, so any coding agent or person can follow them too.
+Editorial monochrome web design guidelines, packaged as a Claude Code skill — plain Markdown and CSS, so any coding agent or person can follow them too. The skill is written in English; Claude follows it just as well when the UI itself is in another language.
 
 Screens read like a newspaper or research index. Hierarchy comes from rules (lines), whitespace, lightness, and weight — not boxes, shadows, or color. Corners are square, emphasis is inversion, and one brand color is kept for narrow indicators only.
 
@@ -30,14 +30,7 @@ It imports `tokens.css` unchanged and overrides only the custom values (a teal b
 
 ## What's inside
 
-Two self-contained copies of the same skill. Install one language.
-
-| Path | Language |
-|---|---|
-| [`en/editorial-mono-design/`](en/editorial-mono-design/) | English |
-| [`ko/editorial-mono-design/`](ko/editorial-mono-design/) | 한국어 |
-
-Each folder holds three files:
+The skill lives in [`skills/editorial-mono-design/`](skills/editorial-mono-design/), and `.claude-plugin/` makes the repo installable as a Claude Code plugin. The skill folder holds three files:
 
 | File | What it is | Do you edit it? |
 |---|---|---|
@@ -49,14 +42,11 @@ Where `project.md` and `SKILL.md` disagree, `project.md` wins. That way, project
 
 ## Install
 
-Both languages install the same skill. Pick one.
-
 ### Claude Code plugin (recommended)
 
 ```bash
 claude plugin marketplace add hyeongmin90/editorial-mono-design
-claude plugin install editorial-mono-design@editorial-mono-design       # English
-# claude plugin install editorial-mono-design-ko@editorial-mono-design  # 한국어
+claude plugin install editorial-mono-design@editorial-mono-design
 ```
 
 Inside a Claude Code session the same works as `/plugin marketplace add hyeongmin90/editorial-mono-design` and `/plugin install editorial-mono-design@editorial-mono-design`. Add `--scope project` to the install command to record it in the repo's `.claude/settings.json`, so everyone on the project gets the skill.
@@ -66,7 +56,7 @@ A plugin's files are replaced on every update, so your project's application doc
 ```bash
 test -e .claude/editorial-mono-design.md ||
   curl -fsSL --create-dirs -o .claude/editorial-mono-design.md \
-    https://raw.githubusercontent.com/hyeongmin90/editorial-mono-design/main/en/editorial-mono-design/project.md   # or ko/...
+    https://raw.githubusercontent.com/hyeongmin90/editorial-mono-design/main/skills/editorial-mono-design/project.md
 ```
 
 To update later:
@@ -78,18 +68,17 @@ claude plugin update editorial-mono-design@editorial-mono-design
 
 ### Copy the folder
 
-Without the plugin system, extract one language folder into your skills directory. Here the `project.md` inside the folder is your application doc.
+Without the plugin system, extract the skill folder into your skills directory. Here the `project.md` inside the folder is your application doc.
 
 ```bash
 skills=.claude/skills   # or ~/.claude/skills for every project
-lang=en                 # or ko
 dest="$skills/editorial-mono-design"
 if [ -e "$dest" ]; then
   echo "$dest already exists; nothing changed" >&2; false
 else
   tmp=$(mktemp -d) &&
   curl -fsSL https://github.com/hyeongmin90/editorial-mono-design/archive/refs/heads/main.tar.gz |
-    tar -xz -C "$tmp" --strip-components=2 "editorial-mono-design-main/$lang/editorial-mono-design" &&
+    tar -xz -C "$tmp" --strip-components=2 editorial-mono-design-main/skills/editorial-mono-design &&
   mkdir -p "$skills" && mv "$tmp/editorial-mono-design" "$dest"
   rc=$?
   rm -rf "$tmp"

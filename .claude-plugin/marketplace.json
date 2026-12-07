@@ -3,18 +3,12 @@
   "owner": {
     "name": "hyeongmin90"
   },
-  "description": "Editorial monochrome web design guidelines as a Claude Code skill, in English and Korean. Install one language.",
+  "description": "Editorial monochrome web design guidelines as a Claude Code skill.",
   "plugins": [
     {
       "name": "editorial-mono-design",
-      "source": "./en",
-      "description": "Editorial monochrome web design guidelines (English): rules, Tailwind v4 tokens, and a per-project custom template.",
-      "category": "design"
-    },
-    {
-      "name": "editorial-mono-design-ko",
-      "source": "./ko",
-      "description": "편집형 모노크롬 웹 디자인 지침(한국어): 규칙, Tailwind v4 토큰, 프로젝트별 커스텀 템플릿.",
+      "source": "./",
+      "description": "Editorial monochrome web design guidelines: rules, Tailwind v4 tokens, and a per-project custom template.",
       "category": "design"
     }
   ]
