@@ -1,0 +1,12 @@
+{
+  "name": "editorial-mono-design-ko",
+  "description": "편집형 모노크롬 웹 디자인 지침(한국어): 규칙, Tailwind v4 토큰, 프로젝트별 커스텀 템플릿.",
+  "author": {
+    "name": "hyeongmin90"
+  },
+  "homepage": "https://github.com/hyeongmin90/editorial-mono-design",
+  "repository": "https://github.com/hyeongmin90/editorial-mono-design",
+  "license": "MIT",
+  "keywords": ["design-system", "design-guidelines", "tailwindcss", "monochrome", "editorial"],
+  "skills": ["./editorial-mono-design"]
+}

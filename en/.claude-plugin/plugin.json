@@ -1,0 +1,12 @@
+{
+  "name": "editorial-mono-design",
+  "description": "Editorial monochrome web design guidelines (English): rules, Tailwind v4 tokens, and a per-project custom template.",
+  "author": {
+    "name": "hyeongmin90"
+  },
+  "homepage": "https://github.com/hyeongmin90/editorial-mono-design",
+  "repository": "https://github.com/hyeongmin90/editorial-mono-design",
+  "license": "MIT",
+  "keywords": ["design-system", "design-guidelines", "tailwindcss", "monochrome", "editorial"],
+  "skills": ["./editorial-mono-design"]
+}

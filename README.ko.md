@@ -43,15 +43,42 @@
 |---|---|---|
 | `SKILL.md` | 어느 웹에나 쓰는 규칙: 컨셉, 색·글자·간격, 페이지 구조, 목록·컨트롤, 데이터가 늘어도 커지지 않게, 문구, 금지 사항, 스크린샷 확인 | 아니오 |
 | `tokens.css` | Tailwind v4 라이트·다크 시작 토큰. 브랜드 색은 맨 위 **커스텀 블록**에 있다 | 커스텀 블록만 |
-| `project.md` | **커스텀 영역**: 프로젝트가 채우는 템플릿 — 토큰·부품 위치, 기본 테마, 브랜드 색 쓰는 곳, 예외 화면, 규칙 조정, 확인 환경 | 예 |
+| `project.md` | **커스텀 영역**: 프로젝트가 채우는 템플릿 — 토큰·부품 위치, 기본 테마, 브랜드 색 쓰는 곳, 예외 화면, 규칙 조정, 확인 환경. 플러그인 설치는 `.claude/editorial-mono-design.md`로 복사해 쓴다 | 예 |
 
 `project.md`와 `SKILL.md`가 다르면 `project.md`가 이긴다. 그래서 프로젝트 결정 때문에 공통 규칙을 고칠 일이 없고, `SKILL.md`의 새 버전을 충돌 없이 받아올 수 있다.
 
 ## 설치
 
-### Claude Code
+두 언어 모두 같은 스킬을 설치한다. 하나만 고른다.
 
-언어 폴더 하나를 스킬 디렉터리에 풀어 넣는다. 두 벌 모두 스킬 이름이 같으니 하나만 설치한다.
+### Claude Code 플러그인(권장)
+
+```bash
+claude plugin marketplace add hyeongmin90/editorial-mono-design
+claude plugin install editorial-mono-design-ko@editorial-mono-design    # 한국어
+# claude plugin install editorial-mono-design@editorial-mono-design     # English
+```
+
+Claude Code 세션 안에서는 `/plugin marketplace add hyeongmin90/editorial-mono-design`, `/plugin install editorial-mono-design-ko@editorial-mono-design`으로 같은 일을 한다. 설치 명령에 `--scope project`를 붙이면 리포의 `.claude/settings.json`에 기록돼 프로젝트 참여자 모두가 같은 스킬을 쓴다.
+
+플러그인 파일은 업데이트 때마다 바뀌므로, 프로젝트 적용 문서는 리포의 `.claude/editorial-mono-design.md`에 둔다. 템플릿에서 한 번 만든다(이미 있으면 건드리지 않는다).
+
+```bash
+test -e .claude/editorial-mono-design.md ||
+  curl -fsSL --create-dirs -o .claude/editorial-mono-design.md \
+    https://raw.githubusercontent.com/hyeongmin90/editorial-mono-design/main/ko/editorial-mono-design/project.md   # 영문은 en/...
+```
+
+나중에 갱신할 때:
+
+```bash
+claude plugin marketplace update editorial-mono-design
+claude plugin update editorial-mono-design-ko@editorial-mono-design
+```
+
+### 폴더 복사
+
+플러그인을 쓰지 않으면 언어 폴더 하나를 스킬 디렉터리에 풀어 넣는다. 이때는 폴더 안의 `project.md`가 적용 문서다.
 
 ```bash
 skills=.claude/skills   # 모든 프로젝트에서 쓰려면 ~/.claude/skills
@@ -70,7 +97,9 @@ else
 fi
 ```
 
-파일은 새로 만든 임시 폴더에 먼저 풀고, 내려받기가 성공했을 때만 제자리로 옮긴다. 실패하면 아무것도 남지 않고 종료 코드가 0이 아니니, 그대로 다시 실행하면 된다. `editorial-mono-design`이 이미 있으면 아무것도 바꾸지 않고, 채워 둔 `project.md`도 그대로 남는다. 갱신은 [커스터마이즈](#커스터마이즈) 끝을 본다. Claude는 프론트엔드 UI·스타일·레이아웃 작업에서 이 스킬을 불러오고, `/editorial-mono-design`으로 직접 부를 수도 있다.
+파일은 새로 만든 임시 폴더에 먼저 풀고, 내려받기가 성공했을 때만 제자리로 옮긴다. 실패하면 아무것도 남지 않고 종료 코드가 0이 아니니, 그대로 다시 실행하면 된다. `editorial-mono-design`이 이미 있으면 아무것도 바꾸지 않고, 채워 둔 `project.md`도 그대로 남는다. 갱신할 때는 `SKILL.md`와 `tokens.css`의 기본 부분만 새 버전으로 바꾼다.
+
+어느 방식이든 Claude는 프론트엔드 UI·스타일·레이아웃 작업에서 이 스킬을 불러온다.
 
 ### 다른 에이전트·사람
 
@@ -80,12 +109,12 @@ fi
 
 ## 커스터마이즈
 
-1. **`project.md`를 채운다.** `<...>`를 바꾸고 해당 없는 줄은 지운다. 규칙과 다르게 할 것은 `SKILL.md`를 고치지 말고 "규칙 조정" 절에 적는다.
-2. **브랜드 색을 정한다.** `tokens.css` 맨 위 커스텀 블록에서 라이트·다크 값을 바꾼다.
-3. **토큰을 가져온다.** 전역 CSS의 `@import "tailwindcss";` 다음에 `tokens.css`를 붙이고 `--font-body`·`--font-code`를 글꼴에 연결한다.
+1. **적용 문서를 채운다.** 플러그인 설치면 `.claude/editorial-mono-design.md`, 폴더 복사면 폴더 안의 `project.md`다. `<...>`를 바꾸고 해당 없는 줄은 지운다. 규칙과 다르게 할 것은 `SKILL.md`를 고치지 말고 "규칙 조정" 절에 적는다.
+2. **토큰을 가져온다.** 전역 CSS의 `@import "tailwindcss";` 다음에 `tokens.css`를 붙이고(Claude에게 맡겨도 된다) `--font-body`·`--font-code`를 글꼴에 연결한다.
+3. **브랜드 색을 정한다.** 붙여 넣은 토큰 맨 위 커스텀 블록에서 라이트·다크 값을 바꾼다.
 4. **`tailwind-merge`를 쓰면** `2xs`·`caption`·`ui`를 글자 크기로 등록한다(`SKILL.md` 10장). 안 하면 색 클래스와 병합될 때 `text-2xs`가 지워진다.
 
-나중에 갱신할 때는 `SKILL.md`와 `tokens.css`의 기본 부분만 새 버전으로 바꾼다. `project.md`와 브랜드 블록은 그대로 둔다.
+업데이트는 적용 문서와 내 CSS의 브랜드 블록을 건드리지 않는다.
 
 ## 라이선스
 

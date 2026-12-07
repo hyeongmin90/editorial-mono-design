@@ -1,6 +1,6 @@
 ---
 name: editorial-mono-design
-description: Editorial monochrome web design guidelines. Follow them when building or changing screens that, like a newspaper page, build hierarchy from rules (lines), whitespace, lightness, and weight. Covers principles, color/type/spacing tokens, page header, section, list, and form patterns, keeping UI bounded as data grows, things to avoid, and screenshot checks; tokens.css lets any website start with the same concept right away. Load this first for any frontend UI, style, or layout work, and also read the project application doc project.md in the same folder.
+description: Editorial monochrome web design guidelines. Follow them when building or changing screens that, like a newspaper page, build hierarchy from rules (lines), whitespace, lightness, and weight. Covers principles, color/type/spacing tokens, page header, section, list, and form patterns, keeping UI bounded as data grows, things to avoid, and screenshot checks; tokens.css lets any website start with the same concept right away. Load this first for any frontend UI, style, or layout work, and also read the project application doc (.claude/editorial-mono-design.md in the project, or project.md in the same folder if that file doesn't exist).
 ---
 
 # Editorial Monochrome Design Guidelines
@@ -13,7 +13,12 @@ This folder has three files.
 | `tokens.css` | Starting values for color, fonts, and type scale (Tailwind v4). New projects start from this file. The brand color sits in the custom block at the top |
 | `project.md` | **Custom area.** The files and components that implement the rules in this project, project-only exceptions and rule overrides, verification environment |
 
-To use it in a project, copy the folder and fill in the blanks in `project.md` (section 10). When the rules and `project.md` disagree, `project.md` wins — but `project.md` holds only exceptions and does not restate the rules. While `project.md` is still an empty template, follow this file and the `tokens.css` defaults.
+The project application doc is `.claude/editorial-mono-design.md` at the project root, or `project.md` in this folder if that file doesn't exist. Wherever these guidelines say `project.md`, they mean that doc.
+
+- If you installed by copying this folder, fill in `project.md` here.
+- If you installed it as a plugin, this folder is replaced on updates, so copy `project.md` to `.claude/editorial-mono-design.md` in your project and fill it in there.
+
+When the rules and the application doc disagree, the doc wins — but it holds only exceptions and does not restate the rules. While it is still an empty template, follow this file and the `tokens.css` defaults (section 10).
 
 ## 0. Concept
 

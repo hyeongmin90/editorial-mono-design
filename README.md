@@ -43,15 +43,42 @@ Each folder holds three files:
 |---|---|---|
 | `SKILL.md` | Rules for any site: concept, color, type, spacing, page structure, lists and controls, bounded growth as data piles up, copy, don'ts, screenshot checks | No |
 | `tokens.css` | Tailwind v4 starter tokens for light and dark. The brand color sits in the **custom block** at the top | The custom block only |
-| `project.md` | **Custom area**: a template you fill in for your project — token and component locations, default theme, brand usage, exception screens, rule overrides, verification setup | Yes |
+| `project.md` | **Custom area**: a template you fill in for your project — token and component locations, default theme, brand usage, exception screens, rule overrides, verification setup. Plugin installs copy it to `.claude/editorial-mono-design.md` | Yes |
 
 Where `project.md` and `SKILL.md` disagree, `project.md` wins. That way, project decisions never require editing the shared rules, and you can pull upstream updates to `SKILL.md` without merge pain.
 
 ## Install
 
-### Claude Code
+Both languages install the same skill. Pick one.
 
-Extract one language folder into your skills directory. Both copies use the same skill name, so install only one.
+### Claude Code plugin (recommended)
+
+```bash
+claude plugin marketplace add hyeongmin90/editorial-mono-design
+claude plugin install editorial-mono-design@editorial-mono-design       # English
+# claude plugin install editorial-mono-design-ko@editorial-mono-design  # 한국어
+```
+
+Inside a Claude Code session the same works as `/plugin marketplace add hyeongmin90/editorial-mono-design` and `/plugin install editorial-mono-design@editorial-mono-design`. Add `--scope project` to the install command to record it in the repo's `.claude/settings.json`, so everyone on the project gets the skill.
+
+A plugin's files are replaced on every update, so your project's application doc lives in your repo instead, at `.claude/editorial-mono-design.md`. Create it from the template once (an existing file is left alone):
+
+```bash
+test -e .claude/editorial-mono-design.md ||
+  curl -fsSL --create-dirs -o .claude/editorial-mono-design.md \
+    https://raw.githubusercontent.com/hyeongmin90/editorial-mono-design/main/en/editorial-mono-design/project.md   # or ko/...
+```
+
+To update later:
+
+```bash
+claude plugin marketplace update editorial-mono-design
+claude plugin update editorial-mono-design@editorial-mono-design
+```
+
+### Copy the folder
+
+Without the plugin system, extract one language folder into your skills directory. Here the `project.md` inside the folder is your application doc.
 
 ```bash
 skills=.claude/skills   # or ~/.claude/skills for every project
@@ -70,7 +97,9 @@ else
 fi
 ```
 
-The files are unpacked into a fresh temporary folder and moved into place only when the download succeeds. If it fails, nothing is left behind and the exit status is non-zero, so you can simply run it again. If `editorial-mono-design` already exists, nothing is changed — your filled-in `project.md` stays safe. To update, see the end of [Customize](#customize). Claude loads the skill for frontend UI, style, and layout work; you can also invoke it with `/editorial-mono-design`.
+The files are unpacked into a fresh temporary folder and moved into place only when the download succeeds. If it fails, nothing is left behind and the exit status is non-zero, so you can simply run it again. If `editorial-mono-design` already exists, nothing is changed — your filled-in `project.md` stays safe. To update, replace `SKILL.md` and the base part of `tokens.css` with the new version.
+
+Either way, Claude loads the skill for frontend UI, style, and layout work.
 
 ### Other agents or humans
 
@@ -80,12 +109,12 @@ Put the folder anywhere in your repo and point to it from `AGENTS.md` (or your c
 
 ## Customize
 
-1. **Fill in `project.md`.** Replace each `<...>` and delete the lines that don't apply. Put deviations in the "Rule overrides" section instead of editing `SKILL.md`.
-2. **Set your brand color** in the custom block at the top of `tokens.css`, for light and dark.
-3. **Import the tokens**: paste `tokens.css` right after `@import "tailwindcss";` in your global CSS, and point `--font-body` / `--font-code` at your fonts.
+1. **Fill in the application doc** — `.claude/editorial-mono-design.md` for a plugin install, or `project.md` in the copied folder. Replace each `<...>` and delete the lines that don't apply. Put deviations in the "Rule overrides" section instead of editing `SKILL.md`.
+2. **Import the tokens**: paste `tokens.css` right after `@import "tailwindcss";` in your global CSS (or ask Claude to do it), and point `--font-body` / `--font-code` at your fonts.
+3. **Set your brand color** in the custom block at the top of the pasted tokens, for light and dark.
 4. **If you use `tailwind-merge`**, register `2xs`, `caption`, and `ui` as font sizes (`SKILL.md` section 10). Otherwise `text-2xs` gets dropped when merged with color classes.
 
-To update later, replace `SKILL.md` and the base part of `tokens.css` with the new version. Your `project.md` and brand block stay as they are.
+Updates never touch your application doc or the brand block in your own CSS.
 
 ## License
 

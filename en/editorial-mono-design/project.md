@@ -2,6 +2,7 @@
 
 <!--
 This file is the custom area. Each project edits only this file.
+- If you installed the skill as a plugin, copy this file to `.claude/editorial-mono-design.md` in your project and fill in that copy; the skill folder is replaced on updates.
 - Fill in the `<...>` blanks and delete lines that don't apply. Values after "e.g." are for reference.
 - Record only how this project implements the rules in `SKILL.md`, and its exceptions. Don't restate the rules.
 - When this file and `SKILL.md` disagree, this file wins.
