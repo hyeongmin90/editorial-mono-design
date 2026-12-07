@@ -9,6 +9,25 @@ Screens read like a newspaper or research index. Hierarchy comes from rules (lin
 - **Good fit**: news, research, and data indexes; docs and knowledge tools; admin consoles
 - **Not a fit**: mood-driven marketing landing pages, game screens
 
+## Example
+
+<table>
+  <tr>
+    <td width="40%"><a href="example/screenshots/desktop-light.png"><img src="example/screenshots/desktop-light.png" alt="Example catalog page, desktop, light theme"></a></td>
+    <td width="40%"><a href="example/screenshots/desktop-dark.png"><img src="example/screenshots/desktop-dark.png" alt="Example catalog page, desktop, dark theme"></a></td>
+    <td width="20%"><a href="example/screenshots/mobile-light.png"><img src="example/screenshots/mobile-light.png" alt="Example catalog page, mobile, light theme"></a></td>
+  </tr>
+  <tr>
+    <td align="center">Desktop · light</td>
+    <td align="center">Desktop · dark</td>
+    <td align="center">Mobile · light</td>
+  </tr>
+</table>
+
+[`example/`](example/) is a fictional open data catalog built only with this skill: page header, underline tabs, chips, a highlighted item, list items, an ordinal list, a height-capped side list, a table, status dots, an empty state, and a theme toggle. Open `example/index.html` in a browser — the CSS is prebuilt, so there is nothing to install. Add `?theme=dark` to the URL for the dark theme.
+
+It imports `tokens.css` unchanged and overrides only the custom values (a teal brand and Geist fonts) in [`example/app.css`](example/app.css). [`example/project.md`](example/project.md) is the custom-area template filled in for this page. To rebuild the CSS after editing: `cd example && npm install && npm run build`.
+
 ## What's inside
 
 Two self-contained copies of the same skill. Install one language.

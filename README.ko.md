@@ -9,6 +9,25 @@
 - **맞는 곳**: 뉴스·리서치·데이터 색인, 문서·지식 도구, 관리 콘솔
 - **맞지 않는 곳**: 감성 연출 중심의 마케팅 랜딩, 게임 화면
 
+## 예시
+
+<table>
+  <tr>
+    <td width="40%"><a href="example/screenshots/desktop-light.png"><img src="example/screenshots/desktop-light.png" alt="예시 카탈로그 화면, 데스크톱, 라이트 테마"></a></td>
+    <td width="40%"><a href="example/screenshots/desktop-dark.png"><img src="example/screenshots/desktop-dark.png" alt="예시 카탈로그 화면, 데스크톱, 다크 테마"></a></td>
+    <td width="20%"><a href="example/screenshots/mobile-light.png"><img src="example/screenshots/mobile-light.png" alt="예시 카탈로그 화면, 모바일, 라이트 테마"></a></td>
+  </tr>
+  <tr>
+    <td align="center">데스크톱 · 라이트</td>
+    <td align="center">데스크톱 · 다크</td>
+    <td align="center">모바일 · 라이트</td>
+  </tr>
+</table>
+
+[`example/`](example/)는 이 스킬만으로 만든 가상의 공개 데이터 카탈로그다. 페이지 머리, 밑줄 탭, 칩, 강조 항목, 목록, 순번 목록, 높이를 제한한 옆 단 목록, 표, 상태 점, 빈 상태, 테마 전환을 한 화면에 담았다. CSS를 미리 빌드해 두었으니 설치 없이 `example/index.html`을 브라우저로 열면 된다. 주소 뒤에 `?theme=dark`를 붙이면 다크 테마로 열린다.
+
+`tokens.css`는 고치지 않고 가져오고, [`example/app.css`](example/app.css)에서 커스텀 값(청록 브랜드 색, Geist 글꼴)만 바꿨다. [`example/project.md`](example/project.md)는 이 화면에 맞춰 커스텀 영역 템플릿을 채운 것이다. 고친 뒤 CSS를 다시 빌드하려면 `cd example && npm install && npm run build`.
+
 ## 구성
 
 같은 스킬의 독립된 두 벌이다. 한 언어만 설치한다.

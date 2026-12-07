@@ -1,0 +1,12 @@
+{
+  "name": "editorial-mono-design-example",
+  "private": true,
+  "description": "Builds style.css for the Open Data Index example page.",
+  "scripts": {
+    "build": "tailwindcss -i app.css -o style.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.2.2",
+    "tailwindcss": "4.2.2"
+  }
+}

@@ -1,0 +1,24 @@
+/* Source CSS for the example. Build inside example/:
+   npm install && npm run build */
+@import "tailwindcss" source(none);
+@source "./index.html";
+
+/* The shared starter tokens, untouched. */
+@import "../en/editorial-mono-design/tokens.css";
+
+/* ── Custom: this example's values ─────────────────────────────
+   Same names as the custom block in tokens.css. Declared after the import, so they win.
+   A teal brand instead of the default indigo shows that only this block changes per project. */
+:root {
+  --brand: #0f766e;
+  --brand-foreground: #ffffff;
+  --brand-soft: #d5ece9;
+  --font-body: "Geist";
+  --font-code: "Geist Mono";
+}
+
+.dark {
+  --brand: #2dd4bf;
+  --brand-foreground: #0b1f1d;
+  --brand-soft: #1f3533;
+}

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Data Index — editorial-mono-design example</title>
+  <!-- Theme before first paint: ?theme=dark|light wins over the saved choice. Default is light. -->
+  <script>
+    (() => {
+      const theme = new URLSearchParams(location.search).get("theme") ?? localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.classList.add("dark");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- A fictional open data catalog. Every name and number on this page is made up. -->
+<!-- Icons from Lucide (ISC License, https://lucide.dev/license). -->
+<body class="antialiased">
+  <header class="bg-chrome text-white/60">
+    <div class="mx-auto flex h-14 max-w-6xl items-stretch gap-5 px-4 sm:gap-8 sm:px-6">
+      <a href="#" class="flex items-center font-mono text-ui font-semibold tracking-[0.08em] text-white">
+        <span class="sm:hidden">ODI</span><span class="hidden sm:inline">OPEN DATA INDEX</span>
+      </a>
+      <nav class="flex items-stretch gap-4 text-ui sm:gap-6" aria-label="Main">
+        <a href="#" aria-current="page" class="flex items-center border-b-2 border-brand font-semibold text-white">Catalog</a>
+        <a href="#" class="flex items-center border-b-2 border-transparent hover:text-white">Publishers</a>
+        <a href="#" class="hidden items-center border-b-2 border-transparent hover:text-white sm:flex">API</a>
+        <a href="#" class="flex items-center border-b-2 border-transparent hover:text-white">Status</a>
+      </nav>
+      <div class="ml-auto flex items-center gap-1">
+        <button type="button" aria-label="Search" title="Search" class="inline-flex size-8 items-center justify-center hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button type="button" id="theme-toggle" aria-label="Toggle dark theme" title="Toggle dark theme" class="inline-flex size-8 items-center justify-center hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+          <svg class="size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="hidden size-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto min-h-[calc(100svh-3.5rem+8rem)] max-w-6xl px-4 pt-8 pb-4 sm:px-6">
+    <!-- Page header -->
+    <header class="mb-8 flex flex-col gap-4 border-t-4 border-b border-foreground border-b-border pt-4 pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="font-mono text-2xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">DATA CATALOG · WEEKLY CHECK</p>
+        <h1 class="mt-2 text-4xl font-black tracking-[-0.055em] sm:text-5xl">Catalog</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Public datasets from 214 publishers. Every Monday each file is downloaded, its schema compared with last week, and its links checked.</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <a href="#" class="inline-flex h-8 items-center border border-border px-3 text-ui font-semibold hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">API docs</a>
+        <a href="#" class="inline-flex h-8 items-center bg-foreground px-3 text-ui font-semibold text-background hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-page">Submit a dataset</a>
+      </div>
+    </header>
+
+    <!-- Tabs and filter chips -->
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <nav class="flex gap-5 border-b border-border text-ui" aria-label="Datasets">
+        <a href="#" aria-current="page" class="-mb-px flex items-baseline gap-1.5 border-b-2 border-foreground pb-2 font-semibold">All <span class="font-mono text-2xs tabular-nums text-muted-foreground">1,284</span></a>
+        <a href="#" class="-mb-px flex items-baseline gap-1.5 border-b-2 border-transparent pb-2 text-muted-foreground hover:text-foreground">Changed <span class="font-mono text-2xs tabular-nums">37</span></a>
+        <a href="#" class="-mb-px flex items-baseline gap-1.5 border-b-2 border-transparent pb-2 text-muted-foreground hover:text-foreground">New <span class="font-mono text-2xs tabular-nums">12</span></a>
+      </nav>
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Format">
+        <span class="mr-1 font-mono text-2xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">FORMAT</span>
+        <button type="button" aria-pressed="true" class="border border-foreground bg-foreground px-2.5 py-1 font-mono text-2xs font-semibold uppercase tracking-[0.08em] text-background">CSV</button>
+        <button type="button" aria-pressed="false" class="border border-border px-2.5 py-1 font-mono text-2xs font-semibold uppercase tracking-[0.08em] text-muted-foreground hover:border-foreground hover:text-foreground">JSON</button>
+        <button type="button" aria-pressed="false" class="border border-border px-2.5 py-1 font-mono text-2xs font-semibold uppercase tracking-[0.08em] text-muted-foreground hover:border-foreground hover:text-foreground">Parquet</button>
+        <button type="button" aria-pressed="false" class="border border-border px-2.5 py-1 font-mono text-2xs font-semibold uppercase tracking-[0.08em] text-muted-foreground hover:border-foreground hover:text-foreground">GeoJSON</button>
+      </div>
+    </div>
+
+    <div class="grid gap-x-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <!-- Main column -->
+      <div class="min-w-0">
+        <section class="mb-10 border-t-4 border-foreground pt-3">
+          <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h2 class="text-base font-bold tracking-[-0.025em]">Featured this week</h2>
+          </div>
+          <article class="group border-y-2 border-foreground bg-muted/30 px-4 py-4">
+            <p class="text-caption text-muted-foreground">Bayline Transit · <time class="font-mono tabular-nums" datetime="2026-12-07">2026-12-07</time></p>
+            <h3 class="mt-1 line-clamp-2 text-xl font-bold tracking-tight"><a href="#" class="underline-offset-4 group-hover:underline">Bus arrivals for every stop, refreshed every 30 seconds</a></h3>
+            <p class="mt-2 line-clamp-2 text-sm leading-6 text-foreground/85">Predicted and actual arrival times for 2,140 stops on 61 routes. The archive keeps one file per service day, so delays can be compared across seasons.</p>
+            <p class="mt-2 font-mono text-caption text-muted-foreground">#transit #realtime #gtfs</p>
+          </article>
+        </section>
+
+        <section class="mb-10 border-t-4 border-foreground pt-3">
+          <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h2 class="text-base font-bold tracking-[-0.025em]">Datasets</h2>
+            <span class="font-mono text-2xs tabular-nums text-muted-foreground">1,284 TOTAL · CSV</span>
+            <a href="#" class="ml-auto inline-flex h-7 items-center border border-border px-2.5 text-xs font-semibold hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Export list</a>
+          </div>
+          <ul>
+            <li class="group border-b border-border py-4">
+              <p class="text-caption text-muted-foreground">Coastal Air Monitoring Network · <time class="font-mono tabular-nums" datetime="2026-12-06">2026-12-06</time></p>
+              <h3 class="mt-1 line-clamp-2 text-lg font-semibold tracking-tight"><a href="#" class="underline-offset-4 group-hover:underline">Hourly PM2.5 and ozone readings from 48 shoreline sensors</a></h3>
+              <p class="mt-1.5 line-clamp-2 text-sm leading-6 text-muted-foreground">Raw and quality-checked readings since 2019. Gaps longer than three hours are flagged, not filled in.</p>
+              <p class="mt-2 font-mono text-caption text-muted-foreground">#air-quality #sensors #hourly</p>
+            </li>
+            <li class="group border-b border-border py-4">
+              <p class="text-caption text-muted-foreground">Riverside Parks Department · <time class="font-mono tabular-nums" datetime="2026-12-04">2026-12-04</time></p>
+              <h3 class="mt-1 line-clamp-2 text-lg font-semibold tracking-tight"><a href="#" class="underline-offset-4 group-hover:underline">Street tree inventory with species, trunk diameter, condition, planting year, last inspection date, and the crew that inspected it, for every tree on public land</a></h3>
+              <p class="mt-1.5 line-clamp-2 text-sm leading-6 text-muted-foreground">About 96,000 trees. Coordinates are snapped to the nearest curb, so the file can be joined with the street centerline dataset without a spatial buffer.</p>
+              <p class="mt-2 font-mono text-caption text-muted-foreground">#trees #urban-forest #geojson</p>
+            </li>
+            <li class="group border-b border-border py-4">
+              <p class="text-caption text-muted-foreground">Regional Water Board · <time class="font-mono tabular-nums" datetime="2026-12-03">2026-12-03</time></p>
+              <h3 class="mt-1 line-clamp-2 text-lg font-semibold tracking-tight"><a href="#" class="underline-offset-4 group-hover:underline">Reservoir levels</a></h3>
+              <p class="mt-1.5 line-clamp-2 text-sm leading-6 text-muted-foreground">Daily storage and releases for seven reservoirs.</p>
+              <p class="mt-2 font-mono text-caption text-muted-foreground">#water #daily</p>
+            </li>
+            <li class="group border-b border-border py-4">
+              <p class="text-caption text-muted-foreground">City Housing Office · <time class="font-mono tabular-nums" datetime="2026-12-01">2026-12-01</time></p>
+              <h3 class="mt-1 line-clamp-2 text-lg font-semibold tracking-tight"><a href="#" class="underline-offset-4 group-hover:underline">Building permits issued since 2010, with valuation and permit class</a></h3>
+              <p class="mt-1.5 line-clamp-2 text-sm leading-6 text-muted-foreground">One row per permit. Amended permits keep their original number and add a revision column, so counts by year do not double up.</p>
+              <p class="mt-2 font-mono text-caption text-muted-foreground">#housing #permits #monthly</p>
+            </li>
+            <li class="group border-b border-border py-4">
+              <p class="text-caption text-muted-foreground">Public Library Consortium · <time class="font-mono tabular-nums" datetime="2026-11-30">2026-11-30</time></p>
+              <h3 class="mt-1 line-clamp-2 text-lg font-semibold tracking-tight"><a href="#" class="underline-offset-4 group-hover:underline">Weekly loans by branch and item category</a></h3>
+              <p class="mt-1.5 line-clamp-2 text-sm leading-6 text-muted-foreground">Aggregated to the week so no single loan can be traced. Branches that opened mid-year start with an empty first row instead of zero.</p>
+              <p class="mt-2 font-mono text-caption text-muted-foreground">#libraries #weekly</p>
+            </li>
+          </ul>
+          <div class="mt-4 flex justify-center">
+            <button type="button" class="inline-flex h-8 items-center px-3 text-ui font-semibold hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Show more</button>
+          </div>
+        </section>
+
+        <section class="mb-10 border-t-4 border-foreground pt-3">
+          <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h2 class="text-base font-bold tracking-[-0.025em]">Saved searches</h2>
+            <span class="font-mono text-2xs tabular-nums text-muted-foreground">0</span>
+          </div>
+          <div class="flex flex-col items-center gap-3 border border-dashed border-border py-10 text-center">
+            <p class="text-sm text-muted-foreground">Save a filter to get a Monday digest of what changed.</p>
+            <button type="button" class="inline-flex h-7 items-center border border-border px-2.5 text-xs font-semibold hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Save current filter</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Side column -->
+      <aside class="min-w-0">
+        <section class="mb-10 border-t-4 border-foreground pt-3">
+          <div class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h2 class="text-base font-bold tracking-[-0.025em]">Most downloaded</h2>
+            <span class="font-mono text-2xs text-muted-foreground">30 DAYS</span>
+          </div>
+          <ol>
+            <li class="group flex gap-3 border-b border-border py-3"><span class="pt-0.5 font-mono text-2xs tabular-nums text-muted-foreground">01</span><div class="min-w-0"><a href="#" class="line-clamp-2 text-ui font-semibold underline-offset-4 group-hover:underline">Bus arrivals for every stop</a><p class="mt-0.5 font-mono text-caption tabular-nums text-muted-foreground">48,210</p></div></li>
+            <li class="group flex gap-3 border-b border-border py-3"><span class="pt-0.5 font-mono text-2xs tabular-nums text-muted-foreground">02</span><div class="min-w-0"><a href="#" class="line-clamp-2 text-ui font-semibold underline-offset-4 group-hover:underline">Building permits issued since 2010</a><p class="mt-0.5 font-mono text-caption tabular-nums text-muted-foreground">21,903</p></div></li>
+            <li class="group flex gap-3 border-b border-border py-3"><span class="pt-0.5 font-mono text-2xs tabular-nums text-muted-foreground">03</span><div class="min-w-0"><a href="#" class="line-clamp-2 text-ui font-semibold underline-offset-4 group-hover:underline">Hourly PM2.5 and ozone readings</a><p class="mt-0.5 font-mono text-caption tabular-nums text-muted-foreground">17,452</p></div></li>
+            <li class="group flex gap-3 border-b border-border py-3"><span class="pt-0.5 font-mono text-2xs tabular-nums text-muted-foreground">04</span><div class="min-w-0"><a href="#" class="line-clamp-2 text-ui font-semibold underline-offset-4 group-hover:underline">Street tree inventory</a><p class="mt-0.5 font-mono text-caption tabular-nums text-muted-foreground">9,118</p></div></li>
+            <li class="group flex gap-3 border-b border-border py-3"><span class="pt-0.5 font-mono text-2xs tabular-nums text-muted-foreground">05</span><div class="min-w-0"><a href="#" class="line-clamp-2 text-ui font-semibold underline-offset-4 group-hover:underline">Weekly loans by branch</a><p class="mt-0.5 font-mono text-caption tabular-nums text-muted-foreground">4,077</p></div></li>
+          </ol>
+        </section>
+
+        <section class="mb-10 border-t-4 border-foreground pt-3">
+          <div class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h2 class="text-base font-bold tracking-[-0.025em]">Check status</h2>
+            <span class="font-mono text-2xs tabular-nums text-muted-foreground">MON 06:00 UTC</span>
+          </div>
+          <ul class="max-h-[18rem] overflow-y-auto overscroll-contain pr-1">
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">Bus arrivals</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></li>
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">Air quality, hourly</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></li>
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">Street tree inventory</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-warning"></span>Schema changed</span></li>
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">Reservoir levels</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></li>
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">Building permits</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-destructive"></span>Broken link</span></li>
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">Weekly library loans</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></li>
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">Noise complaints by block</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-muted-foreground"></span>Skipped</span></li>
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">Bike counter totals</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></li>
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">School enrollment by grade</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></li>
+            <li class="flex items-center justify-between gap-3 border-b border-border py-2.5 text-ui"><span class="truncate">Street light outages</span><span class="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-warning"></span>Late</span></li>
+          </ul>
+          <button type="button" class="mt-3 inline-flex h-7 w-full items-center justify-center border border-border px-2.5 text-xs font-semibold hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Show more</button>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Full-width table -->
+    <section class="mb-10 border-t-4 border-foreground pt-3">
+      <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h2 class="text-base font-bold tracking-[-0.025em]">This week by publisher</h2>
+        <span class="font-mono text-2xs tabular-nums text-muted-foreground">WEEK 49 · 2026</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[40rem] text-ui">
+          <thead class="bg-muted">
+            <tr class="font-mono text-2xs uppercase tracking-[0.08em] text-muted-foreground">
+              <th scope="col" class="px-3 py-2 text-left font-semibold">Publisher</th>
+              <th scope="col" class="px-3 py-2 text-right font-semibold">Datasets</th>
+              <th scope="col" class="px-3 py-2 text-right font-semibold">Rows checked</th>
+              <th scope="col" class="px-3 py-2 text-right font-semibold">Broken links</th>
+              <th scope="col" class="px-3 py-2 text-left font-semibold">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-border"><td class="px-3 py-2.5">Bayline Transit</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">18</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">41,280,113</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">0</td><td class="px-3 py-2.5"><span class="flex items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></td></tr>
+            <tr class="border-b border-border"><td class="px-3 py-2.5">Coastal Air Monitoring Network</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">6</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">3,904,520</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">0</td><td class="px-3 py-2.5"><span class="flex items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></td></tr>
+            <tr class="border-b border-border"><td class="px-3 py-2.5">City Housing Office</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">24</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">1,118,047</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">3</td><td class="px-3 py-2.5"><span class="flex items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-destructive"></span>Broken link</span></td></tr>
+            <tr class="border-b border-border"><td class="px-3 py-2.5">Riverside Parks Department</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">11</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">402,961</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">0</td><td class="px-3 py-2.5"><span class="flex items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-warning"></span>Schema changed</span></td></tr>
+            <tr class="border-b border-border"><td class="px-3 py-2.5">Public Library Consortium</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">9</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">88,350</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">0</td><td class="px-3 py-2.5"><span class="flex items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></td></tr>
+            <tr class="border-b border-border"><td class="px-3 py-2.5">Regional Water Board</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">4</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">25,567</td><td class="px-3 py-2.5 text-right font-mono tabular-nums">0</td><td class="px-3 py-2.5"><span class="flex items-center gap-1.5 text-caption text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>OK</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-caption text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>Open Data Index is a fictional example for editorial-mono-design. Names and figures are made up.</p>
+      <p class="font-mono text-2xs font-semibold uppercase tracking-[0.14em]">EXAMPLE · NOT A REAL SERVICE</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>
