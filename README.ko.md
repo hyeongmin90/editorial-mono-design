@@ -56,12 +56,17 @@
 ```bash
 skills=.claude/skills   # 모든 프로젝트에서 쓰려면 ~/.claude/skills
 lang=ko                 # 또는 en
-mkdir -p "$skills" && mkdir "$skills/editorial-mono-design" &&
-curl -fsSL https://github.com/hyeongmin90/editorial-mono-design/archive/refs/heads/main.tar.gz |
-  tar -xz -C "$skills/editorial-mono-design" --strip-components=3 "editorial-mono-design-main/$lang/editorial-mono-design"
+dest="$skills/editorial-mono-design"
+if [ -e "$dest" ]; then echo "$dest 이(가) 이미 있어 아무것도 바꾸지 않았다"; else
+  tmp=$(mktemp -d) &&
+  curl -fsSL https://github.com/hyeongmin90/editorial-mono-design/archive/refs/heads/main.tar.gz |
+    tar -xz -C "$tmp" --strip-components=2 "editorial-mono-design-main/$lang/editorial-mono-design" &&
+  mkdir -p "$skills" && mv "$tmp/editorial-mono-design" "$dest"
+  rm -rf "$tmp"
+fi
 ```
 
-그 자리에 `editorial-mono-design`이 이미 있으면 `mkdir`에서 멈추고 아무것도 덮어쓰지 않는다. 채워 둔 `project.md`는 그대로 남는다. 갱신은 [커스터마이즈](#커스터마이즈) 끝을 본다. Claude는 프론트엔드 UI·스타일·레이아웃 작업에서 이 스킬을 불러오고, `/editorial-mono-design`으로 직접 부를 수도 있다.
+파일은 새로 만든 임시 폴더에 먼저 풀고, 내려받기가 성공했을 때만 제자리로 옮긴다. 실패하면 아무것도 남지 않으니 그대로 다시 실행하면 된다. `editorial-mono-design`이 이미 있으면 아무것도 바꾸지 않고, 채워 둔 `project.md`도 그대로 남는다. 갱신은 [커스터마이즈](#커스터마이즈) 끝을 본다. Claude는 프론트엔드 UI·스타일·레이아웃 작업에서 이 스킬을 불러오고, `/editorial-mono-design`으로 직접 부를 수도 있다.
 
 ### 다른 에이전트·사람
 

@@ -56,12 +56,17 @@ Extract one language folder into your skills directory. Both copies use the same
 ```bash
 skills=.claude/skills   # or ~/.claude/skills for every project
 lang=en                 # or ko
-mkdir -p "$skills" && mkdir "$skills/editorial-mono-design" &&
-curl -fsSL https://github.com/hyeongmin90/editorial-mono-design/archive/refs/heads/main.tar.gz |
-  tar -xz -C "$skills/editorial-mono-design" --strip-components=3 "editorial-mono-design-main/$lang/editorial-mono-design"
+dest="$skills/editorial-mono-design"
+if [ -e "$dest" ]; then echo "$dest already exists; nothing changed"; else
+  tmp=$(mktemp -d) &&
+  curl -fsSL https://github.com/hyeongmin90/editorial-mono-design/archive/refs/heads/main.tar.gz |
+    tar -xz -C "$tmp" --strip-components=2 "editorial-mono-design-main/$lang/editorial-mono-design" &&
+  mkdir -p "$skills" && mv "$tmp/editorial-mono-design" "$dest"
+  rm -rf "$tmp"
+fi
 ```
 
-If `editorial-mono-design` already exists there, `mkdir` stops and nothing is overwritten — your filled-in `project.md` stays safe. To update, see the end of [Customize](#customize). Claude loads the skill for frontend UI, style, and layout work; you can also invoke it with `/editorial-mono-design`.
+The files are unpacked into a fresh temporary folder and moved into place only when the download succeeds. If it fails, nothing is left behind, so you can simply run it again. If `editorial-mono-design` already exists, nothing is changed — your filled-in `project.md` stays safe. To update, see the end of [Customize](#customize). Claude loads the skill for frontend UI, style, and layout work; you can also invoke it with `/editorial-mono-design`.
 
 ### Other agents or humans
 
