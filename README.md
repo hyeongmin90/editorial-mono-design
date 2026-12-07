@@ -41,7 +41,7 @@ Each folder holds three files:
 
 | File | What it is | Do you edit it? |
 |---|---|---|
-| `SKILL.md` | Rules for any site: concept, color, type, spacing, page structure, lists and controls, copy, don'ts, screenshot checks | No |
+| `SKILL.md` | Rules for any site: concept, color, type, spacing, page structure, lists and controls, bounded growth as data piles up, copy, don'ts, screenshot checks | No |
 | `tokens.css` | Tailwind v4 starter tokens for light and dark. The brand color sits in the **custom block** at the top | The custom block only |
 | `project.md` | **Custom area**: a template you fill in for your project — token and component locations, default theme, brand usage, exception screens, rule overrides, verification setup | Yes |
 
@@ -83,7 +83,7 @@ Put the folder anywhere in your repo and point to it from `AGENTS.md` (or your c
 1. **Fill in `project.md`.** Replace each `<...>` and delete the lines that don't apply. Put deviations in the "Rule overrides" section instead of editing `SKILL.md`.
 2. **Set your brand color** in the custom block at the top of `tokens.css`, for light and dark.
 3. **Import the tokens**: paste `tokens.css` right after `@import "tailwindcss";` in your global CSS, and point `--font-body` / `--font-code` at your fonts.
-4. **If you use `tailwind-merge`**, register `2xs`, `caption`, and `ui` as font sizes (`SKILL.md` section 9). Otherwise `text-2xs` gets dropped when merged with color classes.
+4. **If you use `tailwind-merge`**, register `2xs`, `caption`, and `ui` as font sizes (`SKILL.md` section 10). Otherwise `text-2xs` gets dropped when merged with color classes.
 
 To update later, replace `SKILL.md` and the base part of `tokens.css` with the new version. Your `project.md` and brand block stay as they are.
 

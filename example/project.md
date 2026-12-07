@@ -21,7 +21,7 @@ Compare it with en/editorial-mono-design/project.md to see what each blank turns
 
 ## Components
 
-Static HTML, so there are no components; each pattern is written inline in `index.html`, and comments mark the page header, tabs and chips, the two columns, and the table. A real project would turn these into shared parts first (`SKILL.md` section 9).
+Static HTML, so there are no components; each pattern is written inline in `index.html`, and comments mark the page header, tabs and chips, the two columns, and the table. A real project would turn these into shared parts first (`SKILL.md` section 10).
 
 ## Per-screen application
 

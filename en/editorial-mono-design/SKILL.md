@@ -1,6 +1,6 @@
 ---
 name: editorial-mono-design
-description: Editorial monochrome web design guidelines. Follow them when building or changing screens that, like a newspaper page, build hierarchy from rules (lines), whitespace, lightness, and weight. Covers principles, color/type/spacing tokens, page header, section, list, and form patterns, things to avoid, and screenshot checks; tokens.css lets any website start with the same concept right away. Load this first for any frontend UI, style, or layout work, and also read the project application doc project.md in the same folder.
+description: Editorial monochrome web design guidelines. Follow them when building or changing screens that, like a newspaper page, build hierarchy from rules (lines), whitespace, lightness, and weight. Covers principles, color/type/spacing tokens, page header, section, list, and form patterns, keeping UI bounded as data grows, things to avoid, and screenshot checks; tokens.css lets any website start with the same concept right away. Load this first for any frontend UI, style, or layout work, and also read the project application doc project.md in the same folder.
 ---
 
 # Editorial Monochrome Design Guidelines
@@ -13,7 +13,7 @@ This folder has three files.
 | `tokens.css` | Starting values for color, fonts, and type scale (Tailwind v4). New projects start from this file. The brand color sits in the custom block at the top |
 | `project.md` | **Custom area.** The files and components that implement the rules in this project, project-only exceptions and rule overrides, verification environment |
 
-To use it in a project, copy the folder and fill in the blanks in `project.md` (section 9). When the rules and `project.md` disagree, `project.md` wins — but `project.md` holds only exceptions and does not restate the rules. While `project.md` is still an empty template, follow this file and the `tokens.css` defaults.
+To use it in a project, copy the folder and fill in the blanks in `project.md` (section 10). When the rules and `project.md` disagree, `project.md` wins — but `project.md` holds only exceptions and does not restate the rules. While `project.md` is still an empty template, follow this file and the `tokens.css` defaults.
 
 ## 0. Concept
 
@@ -96,7 +96,7 @@ Based on 4px (Tailwind 1 = 4px). Common rhythm:
 | Empty and loading blocks | 40px top and bottom (`py-10`) |
 
 - Width: list screens 1152px (`max-w-6xl`, side padding 16→24px), reading screens 768–896px (`max-w-3xl`–`4xl`), admin consoles around 1180px.
-- Two-column screens are a main column plus a side column (secondary) and stack into one column on mobile. Don't let the side column grow taller than the main one (section 5).
+- Two-column screens are a main column plus a side column (secondary) and stack into one column on mobile. Don't let the side column grow taller than the main one (section 6).
 - **Reserve body height**: so the footer doesn't rise into the first screen while content is empty or loading, set `min-height: viewport height - header height + slack` once on the layout's body area (`main`), e.g. `min-h-[calc(100svh-<header>+8rem)]`. Don't add it per screen; leave out only full-screen tools without a footer (chat, etc.).
 
 ## 4. Page structure
@@ -133,17 +133,29 @@ Section title   text-base font-bold tracking-[-0.025em]
 - **Tables**: header on a `muted` background or in mono uppercase (+0.08em), rows divided by thin rules, numeric columns right-aligned with `tabular-nums`.
 - **Status**: a 6px dot (`size-1.5 rounded-full`) plus a short label, colored `success`, `warning`, `destructive`, or `muted-foreground`.
 - **Empty and loading**: same place and same height as when filled. A dashed block with a short centered message, or `animate-pulse` blocks.
-- **Cap side-column list height**: if a side-column list can grow through "show more" or infinite scroll, give it a max height and scroll inside it (`max-h-[32rem] overflow-y-auto overscroll-contain`). Keep the scrollbar thin and put the "show more" button below the scroll area, outside it. The primary list in the main column uses the page scroll as is.
 - **Floating layers** (popovers, menus, sheets, dialogs): `background` plus a thin rule. Shadows are allowed only here.
 - **Icons**: one line-icon set (lucide), 16px by default, 14px small. Icon-only buttons get an `aria-label` and a tooltip.
 
-## 6. Copy
+## 6. Bounded growth
+
+Data keeps piling up. Don't build UI whose height, width, or number of parts grows without limit as the data grows. When building a screen, ask "what does this look like with 100× the items?" and set a cap wherever something can grow.
+
+- **Show lists in pages.** Render a set number at first (e.g., 20–50) and continue with "show more" or pagination. Put the total count in the section header meta (mono, `tabular-nums`) so people can tell the list is cut. Never render thousands at once.
+- **Cap side-column and panel lists by height.** If such a list can grow through "show more" or infinite scroll, give it a max height and scroll inside it (`max-h-[32rem] overflow-y-auto overscroll-contain`). Keep the scrollbar thin and put the "show more" button below the scroll area, outside it. The primary list in the main column uses the page scroll, but still loads in pages as above.
+- **Show only the first few chips, tags, or names.** Chip rows that come from data (tags, categories, authors) show one or two lines at most and fold the rest into a mono counter such as `+12` or an expander. Name lists in an item's meta line shrink to the first 2–3 plus `+N more`. A filter whose options keep growing becomes a searchable select (combobox) instead of chips.
+- **Don't let data decide the number of tabs or menu items.** Tabs and navigation are a fixed set chosen at design time. Values that come from data, such as projects or categories, go into a filter or a select.
+- **Tables grow in rows, not columns.** A table that gains a column per period or item (one column per month, etc.) turns those into rows, or keeps the latest N and moves the rest behind a period selector. Rows are paged like lists. If the table overflows horizontally, scroll inside the table area only.
+- **Group chart axes by period.** When one bar or point is one day or one record, the chart gets denser as time passes. Fix the visible window (e.g., the last 30 days) or group long ranges by week or month. Fold series beyond the top few into "Other".
+- **Don't add a block per data item.** One section or card per service, user, or source makes the page grow with the data. Gather them into one table or list.
+- **Fold time-ordered records by period.** Feeds, timelines, and change logs expand only the recent range. When the whole history must be shown, group older ranges by month or year. Limit and collapse nesting depth (comments, trees).
+
+## 7. Copy
 
 - Write screen and section titles and body text in the user's language; use English uppercase only for eyebrows and mono labels. Don't mix two languages within one line.
 - Buttons are short verbs (Save, Delete, Show more); an empty state is one sentence.
 - For copy-only changes, don't add tests asserting the copy exists; check with screenshots instead.
 
-## 7. Don't
+## 8. Don't
 
 - Rounded corners (`rounded-sm` or larger). The only round things are status dots and scrollbars (`rounded-full`).
 - Card shadows. Shadows only on floating layers.
@@ -151,14 +163,16 @@ Section title   text-base font-bold tracking-[-0.025em]
 - Type sizes or opacities outside the defined steps; text smaller than 10px.
 - Gradients, large emoji or illustrations, brand-color fills.
 - `font-mono` on characters the mono font lacks; eyebrows that mix two languages.
+- Lists, chip rows, tabs, table columns, or chart axes that grow without limit as data grows (section 6).
 
-## 8. Check
+## 9. Check
 
 1. Open the real screen in a browser (Playwright, etc.) and take **full-page** screenshots at desktop 1440×900 and mobile 390×844. Always the default theme; the other theme too if you changed colors or tokens.
 2. Look for: very short and very long text, horizontal overflow on mobile, excessive whitespace, cramped layouts, height when empty and while loading, and whether titles, eyebrows, and rule weights match the neighboring screens.
-3. Storage location, file names, and local URLs follow `project.md`.
+3. Check what happens with 100× the data: try or imagine a long list, dozens of tags, and years of history, and make sure nothing grows without limit (section 6).
+4. Storage location, file names, and local URLs follow `project.md`.
 
-## 9. Applying to a new project
+## 10. Applying to a new project
 
 1. Bring `tokens.css` into your global CSS (Tailwind v4). For v3 or plain CSS, take only the variable blocks and map the utility names.
 2. Wire up the fonts: point `--font-body` and `--font-code` in `tokens.css` at your body and mono fonts.
