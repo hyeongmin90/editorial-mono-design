@@ -51,7 +51,7 @@ claude plugin install editorial-mono-design@editorial-mono-design
 
 Inside a Claude Code session the same works as `/plugin marketplace add hyeongmin90/editorial-mono-design` and `/plugin install editorial-mono-design@editorial-mono-design`. Add `--scope project` to the install command to record it in the repo's `.claude/settings.json`, so everyone on the project gets the skill.
 
-A plugin's files are replaced on every update, so your project's application doc lives in your repo instead, at `.claude/editorial-mono-design.md`. Create it from the template once. The download goes to a temporary file that is renamed only when complete, so an interrupted or failed download leaves nothing behind and exits non-zero; an existing doc is never overwritten.
+A plugin's files are replaced on every update, so your project's application doc lives in your repo instead, at `.claude/editorial-mono-design.md`. Create it from the template once. The download goes to a temporary file that is renamed only when complete, so an interrupted or failed download leaves nothing behind and exits non-zero; an existing doc is never overwritten, even one created while the download runs.
 
 ```bash
 doc=.claude/editorial-mono-design.md
@@ -60,10 +60,10 @@ if [ -e "$doc" ]; then
 else
   mkdir -p .claude && tmp=$(mktemp "$doc.XXXXXX") &&
   curl -fsSL -o "$tmp" https://raw.githubusercontent.com/hyeongmin90/editorial-mono-design/main/skills/editorial-mono-design/project.md &&
-  mv "$tmp" "$doc"
+  chmod 644 "$tmp" && ln "$tmp" "$doc"
   rc=$?
   rm -f "$tmp"
-  if [ "$rc" -eq 0 ]; then echo "created: $doc"; else echo "download failed; nothing changed" >&2; false; fi
+  if [ "$rc" -eq 0 ]; then echo "created: $doc"; else echo "not created (download failed or $doc appeared meanwhile); nothing changed" >&2; false; fi
 fi
 ```
 

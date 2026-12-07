@@ -51,7 +51,7 @@ claude plugin install editorial-mono-design@editorial-mono-design
 
 Claude Code 세션 안에서는 `/plugin marketplace add hyeongmin90/editorial-mono-design`, `/plugin install editorial-mono-design@editorial-mono-design`으로 같은 일을 한다. 설치 명령에 `--scope project`를 붙이면 리포의 `.claude/settings.json`에 기록돼 프로젝트 참여자 모두가 같은 스킬을 쓴다.
 
-플러그인 파일은 업데이트 때마다 바뀌므로, 프로젝트 적용 문서는 리포의 `.claude/editorial-mono-design.md`에 둔다. 템플릿에서 한 번 만든다. 임시 파일로 받은 뒤 끝까지 받았을 때만 이름을 바꾸므로, 내려받기가 끊기거나 실패해도 아무것도 남지 않고 종료 코드가 0이 아니다. 이미 있는 문서는 덮어쓰지 않는다.
+플러그인 파일은 업데이트 때마다 바뀌므로, 프로젝트 적용 문서는 리포의 `.claude/editorial-mono-design.md`에 둔다. 템플릿에서 한 번 만든다. 임시 파일로 받은 뒤 끝까지 받았을 때만 이름을 바꾸므로, 내려받기가 끊기거나 실패해도 아무것도 남지 않고 종료 코드가 0이 아니다. 이미 있는 문서는, 내려받는 사이에 생긴 것이라도 덮어쓰지 않는다.
 
 ```bash
 doc=.claude/editorial-mono-design.md
@@ -60,10 +60,10 @@ if [ -e "$doc" ]; then
 else
   mkdir -p .claude && tmp=$(mktemp "$doc.XXXXXX") &&
   curl -fsSL -o "$tmp" https://raw.githubusercontent.com/hyeongmin90/editorial-mono-design/main/skills/editorial-mono-design/project.md &&
-  mv "$tmp" "$doc"
+  chmod 644 "$tmp" && ln "$tmp" "$doc"
   rc=$?
   rm -f "$tmp"
-  if [ "$rc" -eq 0 ]; then echo "만듦: $doc"; else echo "내려받기 실패, 아무것도 바꾸지 않았다" >&2; false; fi
+  if [ "$rc" -eq 0 ]; then echo "만듦: $doc"; else echo "만들지 않았다(내려받기 실패 또는 그사이 $doc 생김), 아무것도 바꾸지 않았다" >&2; false; fi
 fi
 ```
 
