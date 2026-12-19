@@ -48,11 +48,13 @@ Components use only the role tokens below. Don't use hex values or framework pal
 | `destructive` | Errors, danger, delete |
 | `success`·`warning` | Status dots and status badges |
 | `brand` | Only narrow indicators such as active menu markers (underline, left bar). Never for fills or titles |
-| `chrome` | Top header and sidebar band. Dark regardless of theme. Text on it is white at around 60% |
+| `chrome` | Top header and sidebar band. Dark regardless of theme. Text on it uses the white steps below |
 
 - **Opacity steps — only these**: foreground `/85` (one step softer) and `/70` (two steps), meta `/60` (disabled, separator dots), `muted` fills `/30` and `/50`. Don't invent in-between values such as `/65` or `/75`.
+  - Meta on an inverted surface (`bg-foreground`): `text-background/70`.
+  - White on `chrome`: text is 100% when active or hovered, `/60` by default, and `/50` for secondary text (headings, ordinals, taglines); no text fainter than that. Thin rules `/12`, thick (4px) rules 100%, hover fill `/14`. Show selection with a `brand` bar or underline; only an expanded menu list, which has no room for a bar, marks its selected item by inverting it (white surface + `chrome` text, and meta text inside it uses `chrome/70`).
 - **Palette character**: one family of cool neutral grays. Light and dark carry the same roles under the same names. Pick one default theme and record it in `project.md`.
-- **Contrast**: body text at least 7:1 against its background, meta text at least 4.5:1. Measure on all three backgrounds — `page`, `background`, `muted` — in both themes.
+- **Contrast**: body text at least 7:1 against its background, meta text at least 4.5:1. Measure on all three backgrounds — `page`, `background`, `muted` — in both themes. Text on inverted surfaces and on `chrome` meets the same bar. Status colors (`destructive`, `success`, `warning`) need 4.5:1 when used as text and 3:1 when used only as dots or icons. Disabled elements and decoration (separator dots) are exempt from the contrast bar and from the `chrome` minimum step.
 - **Changing the brand**: a project changes only the `brand` values in the custom block at the top of `tokens.css`. Don't make room for more brand colors.
 - **Charts**: draw with `foreground`, `border`, and `muted-foreground`. Only when series must be told apart, pick one low-saturation categorical palette.
 

@@ -36,10 +36,10 @@
   --primary-foreground: #f7f7f8;
   --accent: #2f2f33;
   --accent-foreground: #f7f7f8;
-  --destructive: #c94f53;
+  --destructive: #b8383d;
   --ring: #505056;
-  --success: #2f8a5b;
-  --warning: #b7791f;
+  --success: #27734c;
+  --warning: #8c5c18;
   --chrome: #151516;
 }
 
